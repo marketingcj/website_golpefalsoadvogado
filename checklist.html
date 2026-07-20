@@ -1,0 +1,90 @@
+---
+layout: default
+title: Checklist de sinais de alerta
+description: Marque os sinais da mensagem e veja na hora um diagnóstico com o nível de atenção e o que fazer antes de pagar.
+permalink: /checklist/
+extra_js:
+  - /assets/js/checklist.js
+wide: true
+---
+
+<div class="page-tool page-checklist">
+  <header class="tool-header">
+    <p class="tool-breadcrumb"><a href="{{ '/ferramentas/' | relative_url }}">Ferramentas</a> · Checklist</p>
+    <h1>Checklist de sinais de alerta</h1>
+    <p>Marque o que se aplica à mensagem. O diagnóstico ao lado atualiza na hora, com o nível de atenção e o que fazer.</p>
+  </header>
+
+  <div class="checklist-layout" data-checklist-app
+    data-home-url="{{ '/' | relative_url }}"
+    data-mensagem-url="{{ '/mensagem/' | relative_url }}"
+  >
+    <form class="checklist-form" data-checklist-form>
+      <ul class="checklist-items">
+        <li>
+          <label>
+            <input type="checkbox" name="c1" data-weight="2" data-hint="pix">
+            <span>Pediram PIX ou pagamento com urgência</span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" name="c2" data-weight="2" data-hint="numero">
+            <span>O número é diferente do que eu já usava com o escritório</span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" name="c3" data-weight="3" data-hard data-hint="conta">
+            <span>A conta está em nome de pessoa física ou de outro escritório</span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" name="c4" data-weight="2" data-hint="recusa">
+            <span>Recusaram ou adiaram confirmação por ligação ou vídeo</span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" name="c5" data-weight="3" data-hard data-hint="credencial">
+            <span>Pediram senha, código do banco, SMS ou foto de documento</span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" name="c6" data-weight="2" data-hint="indenizacao">
+            <span>Falam de indenização ou processo que eu não acompanhava</span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" name="c7" data-weight="1" data-hint="sem_confirmacao">
+            <span>Ainda não confirmei o contato de forma independente</span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" name="c8" data-weight="2" data-hint="pressao">
+            <span>Há pressão para decidir agora (“vai perder o valor”)</span>
+          </label>
+        </li>
+      </ul>
+      <div class="tool-actions">
+        <button type="button" class="btn btn-ghost" data-checklist-reset>Limpar seleção</button>
+      </div>
+    </form>
+
+    <aside class="checklist-diagnosis" data-checklist-diagnosis aria-live="polite">
+      <p class="checklist-diagnosis-badge" data-diagnosis-badge>Sem sinais marcados</p>
+      <h2 class="checklist-diagnosis-title" data-diagnosis-title>Comece marcando o que se aplica</h2>
+      <p class="checklist-diagnosis-lead" data-diagnosis-lead>Conforme você marcar, mostramos o nível de atenção e orientações específicas.</p>
+      <ul class="checklist-diagnosis-tips" data-diagnosis-tips></ul>
+      <div class="checklist-diagnosis-actions" data-diagnosis-actions>
+        <a class="btn btn-primary" href="{{ '/' | relative_url }}">Fazer a avaliação completa</a>
+      </div>
+    </aside>
+  </div>
+
+  <p class="checklist-back"><a href="{{ '/ferramentas/' | relative_url }}">← Voltar às ferramentas</a></p>
+</div>

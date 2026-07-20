@@ -1,0 +1,47 @@
+---
+layout: default
+title: Gerador de mensagem de confirmação
+description: Monte um texto pronto para pedir confirmação da cobrança ao escritório por um canal que você encontrou de forma independente.
+permalink: /mensagem/
+extra_js:
+  - /assets/js/mensagem.js
+---
+
+<div class="page-tool">
+  <header class="tool-header">
+    <p class="tool-breadcrumb"><a href="{{ '/ferramentas/' | relative_url }}">Ferramentas</a> · Gerador de mensagem</p>
+    <h1>Gerador de mensagem de confirmação</h1>
+    <p>Use este texto em um canal que <strong>você</strong> encontrou (site do escritório, Google, telefone antigo), não no número que te contatou pedindo pagamento.</p>
+  </header>
+
+  <form class="tool-form" data-mensagem-form>
+    <label>
+      Nome do escritório ou advogado <span class="optional">(opcional)</span>
+      <input type="text" name="nome" placeholder="Ex.: Escritório Silva Advogados" autocomplete="organization">
+    </label>
+    <label>
+      Resumo do que pediram <span class="optional">(opcional)</span>
+      <input type="text" name="pedido" placeholder="Ex.: PIX de R$ 2.500 para liberar indenização">
+    </label>
+    <button type="submit" class="btn btn-primary">Gerar mensagem</button>
+  </form>
+
+  <div class="mensagem-output" data-mensagem-output hidden>
+    <label for="mensagem-texto">Mensagem pronta</label>
+    <textarea id="mensagem-texto" rows="8" readonly data-mensagem-texto></textarea>
+    <div class="tool-actions">
+      <button type="button" class="btn btn-primary" data-mensagem-copy>Copiar mensagem</button>
+      <span class="copy-feedback" data-mensagem-feedback hidden>Copiado!</span>
+    </div>
+  </div>
+
+  <aside class="tool-aside">
+    <h2>Antes de enviar</h2>
+    <ul>
+      <li>Encontre o telefone ou e-mail no site oficial ou em um contato que você já tinha.</li>
+      <li>Não reenvie esta mensagem no WhatsApp suspeito.</li>
+      <li>Se não responderem por esse canal oficial, não pague.</li>
+    </ul>
+    <p><a href="{{ '/ferramentas/' | relative_url }}">← Voltar às ferramentas</a> · <a href="{{ '/' | relative_url }}">Avaliar risco da mensagem</a></p>
+  </aside>
+</div>

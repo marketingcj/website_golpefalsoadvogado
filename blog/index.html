@@ -1,0 +1,140 @@
+---
+layout: default
+title: Blog
+description: "Artigos sobre o golpe do falso advogado: como funciona, sinais de alerta, proteção com ConfirmADV e prevenção de fraudes. Conteúdo educativo atualizado."
+wide: true
+---
+
+<div class="page-home">
+  <section class="intro">
+    <h1>Blog</h1>
+    <p>Conteúdo educativo para reconhecer o golpe do falso advogado e se proteger. Use a busca, os temas ou as tags para encontrar o que precisa.</p>
+    <p class="intro-cta"><a class="btn btn-primary" href="{{ '/' | relative_url }}">Avaliar risco da mensagem</a></p>
+  </section>
+
+  <div class="blog-layout" data-blog-filter>
+    <div class="blog-main">
+      <div class="blog-toolbar">
+        <label class="blog-search" for="blog-search-input">
+          <span class="blog-search-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          </span>
+          <span class="visually-hidden">Pesquisar no blog</span>
+          <input
+            type="search"
+            id="blog-search-input"
+            name="q"
+            placeholder="Pesquisar no blog…"
+            autocomplete="off"
+            data-blog-search
+          >
+        </label>
+        <p class="blog-active-filters" data-blog-active hidden></p>
+      </div>
+
+      <section class="post-list-section" aria-live="polite">
+        <h2 class="visually-hidden">Posts do blog</h2>
+        {% assign featured_posts = site.posts | where: "featured", true %}
+        {% assign regular_posts = site.posts | where_exp: "post", "post.featured != true" %}
+        {% assign ordered_posts = featured_posts | concat: regular_posts %}
+        <ul class="post-grid" data-blog-list>
+          {% for post in ordered_posts %}
+          {% assign words = post.content | strip_html | number_of_words %}
+          {% assign minutes = words | divided_by: 200 %}
+          {% if minutes < 1 %}{% assign minutes = 1 %}{% endif %}
+          <li
+            class="post-card{% if post.featured %} post-card--featured{% endif %}"
+            data-blog-item
+            data-title="{{ post.title | escape }}"
+            data-excerpt="{{ post.excerpt | strip_html | escape }}"
+            data-themes="{% for c in post.categories %}{{ c | downcase | strip }}{% unless forloop.last %}|{% endunless %}{% endfor %}"
+            data-tags="{% for t in post.tags %}{{ t | downcase | strip }}{% unless forloop.last %}|{% endunless %}{% endfor %}"
+          >
+            <article>
+              {% if post.categories.size > 0 %}
+              <div class="post-card-banner" data-theme="{{ post.categories | first | slugify }}">
+                <span class="post-card-theme">{% if post.featured %}Destaque · {% endif %}{{ post.categories | first }}</span>
+              </div>
+              {% else %}
+              <div class="post-card-banner" data-theme="geral">
+                <span class="post-card-theme">{% if post.featured %}Destaque{% else %}Artigo{% endif %}</span>
+              </div>
+              {% endif %}
+              <div class="post-card-body">
+                <p class="post-meta">
+                  <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+                  <span class="post-meta-sep" aria-hidden="true">·</span>
+                  <span class="post-read-time">{{ minutes }} min</span>
+                </p>
+                <h2 class="post-card-title">
+                  <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+                </h2>
+                {% if post.excerpt %}
+                <p class="post-excerpt">{{ post.excerpt | strip_html | truncate: 140 }}</p>
+                {% endif %}
+                {% if post.tags.size > 0 %}
+                <ul class="post-card-tags">
+                  {% for tag in post.tags limit: 3 %}
+                  <li><button type="button" class="tag-chip tag-chip--sm" data-filter-tag="{{ tag | downcase | escape }}">#{{ tag }}</button></li>
+                  {% endfor %}
+                </ul>
+                {% endif %}
+              </div>
+              <footer class="post-card-footer">
+                <span class="post-card-author">{{ post.author | default: site.author.name }}</span>
+                <a class="post-card-link" href="{{ post.url | relative_url }}">Ler artigo <span aria-hidden="true">→</span></a>
+              </footer>
+            </article>
+          </li>
+          {% endfor %}
+        </ul>
+        <p class="blog-empty" data-blog-empty hidden>Nenhum artigo encontrado. Tente outra busca ou limpe os filtros.</p>
+      </section>
+    </div>
+
+    <aside class="blog-sidebar" aria-label="Filtros do blog">
+      <section class="sidebar-block">
+        <h2 class="sidebar-title">Temas</h2>
+        <ul class="theme-list">
+          <li>
+            <button type="button" class="theme-item is-active" data-filter-theme="all">
+              <span>Todos</span>
+              <span class="theme-count">{{ site.posts.size }}</span>
+            </button>
+          </li>
+          {% assign sorted_cats = site.categories | sort %}
+          {% for category in sorted_cats %}
+          {% assign cat_name = category[0] %}
+          {% assign cat_posts = category[1] %}
+          <li>
+            <button type="button" class="theme-item" data-filter-theme="{{ cat_name | downcase | escape }}">
+              <span>{{ cat_name }}</span>
+              <span class="theme-count">{{ cat_posts.size }}</span>
+            </button>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section class="sidebar-block">
+        <h2 class="sidebar-title">
+          <span class="sidebar-title-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          </span>
+          Tags
+        </h2>
+        <ul class="tag-cloud">
+          {% assign sorted_tags = site.tags | sort %}
+          {% for tag in sorted_tags %}
+          {% assign tag_name = tag[0] %}
+          <li>
+            <button type="button" class="tag-chip" data-filter-tag="{{ tag_name | downcase | escape }}">#{{ tag_name }}</button>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <button type="button" class="filter-clear" data-filter-clear hidden>Limpar filtros</button>
+    </aside>
+  </div>
+</div>

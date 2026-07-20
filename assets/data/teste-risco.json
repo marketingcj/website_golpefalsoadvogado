@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "answers": [
+    { "id": "sim", "label": "Sim" },
+    { "id": "nao_sei", "label": "Não sei" },
+    { "id": "nao", "label": "Não" }
+  ],
+  "thresholds": {
+    "baixo": { "max": 3 },
+    "atencao": { "min": 4, "max": 7 },
+    "alto": { "min": 8 }
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "text": "Pediram para você fazer um PIX ou pagamento com urgência, ainda hoje ou nas próximas horas?",
+      "weights": { "sim": 2, "nao_sei": 1, "nao": 0 },
+      "hardFlag": false
+    },
+    {
+      "id": "q2",
+      "text": "O número que entrou em contato é diferente do número que você já usava para falar com esse advogado ou escritório?",
+      "weights": { "sim": 2, "nao_sei": 1, "nao": 0 },
+      "hardFlag": false
+    },
+    {
+      "id": "q3",
+      "text": "A conta indicada para pagamento está no nome de uma pessoa física ou de um escritório diferente do que você conhece?",
+      "weights": { "sim": 3, "nao_sei": 1, "nao": 0 },
+      "hardFlag": true
+    },
+    {
+      "id": "q4",
+      "text": "Quando você pediu para confirmar por ligação ou vídeo, a pessoa recusou, adiou ou deu desculpas?",
+      "weights": { "sim": 2, "nao_sei": 1, "nao": 0 },
+      "hardFlag": false
+    },
+    {
+      "id": "q5",
+      "text": "Pediram para você compartilhar senha, código do aplicativo do banco, código de SMS ou foto de documento pessoal?",
+      "weights": { "sim": 3, "nao": 0 },
+      "options": ["sim", "nao"],
+      "hardFlag": true
+    },
+    {
+      "id": "q6",
+      "text": "A mensagem menciona um valor a receber, indenização ou processo que você não estava acompanhando ativamente?",
+      "weights": { "sim": 2, "nao_sei": 1, "nao": 0 },
+      "hardFlag": false
+    },
+    {
+      "id": "q7",
+      "text": "Você conseguiu confirmar esse contato de forma independente (site do escritório, telefone que você já tinha, ou OAB) antes de responder?",
+      "weights": { "sim": 0, "nao_sei": 1, "nao": 1 },
+      "hardFlag": false,
+      "inverted": true
+    },
+    {
+      "id": "q8",
+      "text": "A pessoa criou um clima de urgência incomum (prazo vencendo, risco de perder o valor, necessidade de decidir agora)?",
+      "weights": { "sim": 2, "nao_sei": 1, "nao": 0 },
+      "hardFlag": false
+    },
+    {
+      "id": "q9",
+      "text": "Você já tinha recebido, antes desta mensagem, alguma comunicação oficial confirmando esse valor ou contato (e-mail, carta, notificação no processo)?",
+      "weights": { "sim": 0, "nao_sei": 1, "nao": 1 },
+      "hardFlag": false,
+      "inverted": true
+    },
+    {
+      "id": "q10",
+      "text": "O nome do advogado ou escritório é o mesmo que você já conhecia, mas a foto de perfil, grafia ou forma de assinar mudou?",
+      "weights": { "sim": 1, "nao_sei": 0, "nao": 0 },
+      "hardFlag": false
+    }
+  ],
+  "results": {
+    "alto": {
+      "label": "Alto risco",
+      "headline": "Essa mensagem tem vários sinais do golpe do falso advogado. Não faça nenhum pagamento antes de confirmar por um canal independente.",
+      "checklistLevel": "reforcado",
+      "showMessageGenerator": true,
+      "noteHtml": null
+    },
+    "atencao": {
+      "label": "Atenção",
+      "headline": "Essa mensagem tem alguns pontos que merecem cuidado antes de qualquer pagamento.",
+      "checklistLevel": "padrao",
+      "showMessageGenerator": true,
+      "noteHtml": "Se a pessoa se apresenta como advogado, peça também confirmação por um canal que você já conheça, ou pelo <a href=\"{{CHAT}}\" target=\"_blank\" rel=\"noopener\">Chat Jurídico</a>, se o escritório usar essa ferramenta."
+    },
+    "baixo": {
+      "label": "Risco baixo",
+      "headline": "Não identificamos os principais sinais do golpe nessa mensagem, mas confirmar por um canal independente nunca é exagero.",
+      "checklistLevel": "resumido",
+      "showMessageGenerator": true,
+      "noteHtml": "Escritórios que atendem clientes pelo <a href=\"{{CHAT}}\" target=\"_blank\" rel=\"noopener\">Chat Jurídico</a> costumam deixar o canal oficial mais fácil de conferir."
+    }
+  },
+  "checklist": {
+    "reforcado": [
+      "Não faça nenhum PIX ou transferência agora.",
+      "Ligue para o escritório por um número encontrado de forma independente (site oficial, Google, cartão antigo). Não use o número que te contatou.",
+      "Confira o nome do titular da conta antes de qualquer pagamento.",
+      "Desconfie de urgência excessiva e de pedidos para “não contar para ninguém”.",
+      "Se pediram senha, código do banco ou foto de documento: interrompa o contato imediatamente.",
+      "Guarde prints da conversa e registre boletim de ocorrência se necessário."
+    ],
+    "padrao": [
+      "Não faça PIX antes de confirmar por um canal independente.",
+      "Ligue para o escritório por um número que você encontrou (não o da mensagem).",
+      "Desconfie de urgência excessiva.",
+      "Confira o nome do titular da conta antes de pagar."
+    ],
+    "resumido": [
+      "Confirme o contato por um canal independente antes de pagar.",
+      "Desconfie de urgência e de pedidos de PIX inesperados.",
+      "Confira o titular da conta se houver cobrança."
+    ]
+  },
+  "disclaimer": "Esta ferramenta não afirma se uma mensagem específica é ou não fraudulenta. Ela indica um nível de atenção recomendado com base em padrões conhecidos do golpe do falso advogado. Em caso de dúvida, confirme por canais oficiais e consulte a OAB."
+}

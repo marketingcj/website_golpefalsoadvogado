@@ -1,0 +1,52 @@
+# Identifique o golpe (golpe.adv.br)
+title: "Identifique o golpe"
+description: "Ajuda a evitar fraudes do falso advogado. Avalie o risco da mensagem antes de transferir e contribua para frear o crescimento desses golpes."
+baseurl: ""
+url: "https://golpe.adv.br"
+lang: pt-BR
+locale: pt_BR
+
+markdown: kramdown
+highlighter: rouge
+permalink: /:year/:month/:day/:title/
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+author:
+  name: "Identifique o golpe"
+  email: ""
+
+tagline: "Ajuda a reconhecer e evitar o falso advogado"
+
+# SEO / redes (jekyll-seo-tag)
+logo: /assets/img/og-golpe-falso-advogado.png
+social:
+  name: Identifique o golpe
+  links:
+    - https://golpe.adv.br
+
+# Links externos
+links:
+  chat_juridico: "https://chatjuridico.com.br"
+  confirmadv: "https://confirmadv.oab.org.br"
+  oab: "https://www.oab.org.br"
+  analytics_endpoint: ""
+
+brand:
+  primary: "#1351b4"
+  primary-dark: "#0d3d87"
+  primary-light: "#2378c3"
+  accent: "#168821"
+  background: "#f0f4f8"
+  text: "#1b1b1b"
+  text-muted: "#4a4a4a"
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - node_modules
+  - _preview

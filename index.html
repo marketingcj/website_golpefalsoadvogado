@@ -1,0 +1,91 @@
+---
+layout: default
+title: Avaliar risco da mensagem
+description: Ajuda a evitar fraudes do falso advogado. Avalie o risco da mensagem antes de transferir e contribua para frear o crescimento desses golpes.
+extra_js:
+  - /assets/js/teste-risco.js
+wide: true
+---
+
+<div class="page-pillar">
+  <div class="pillar-top">
+    <section class="pillar-hero">
+      <p class="pillar-eyebrow">Prevenção pública contra fraudes</p>
+      <h1>Recebeu uma mensagem de um advogado pedindo pagamento?</h1>
+      <p class="pillar-lead">Estamos aqui para ajudar você a <strong>evitar fraudes e prejuízos</strong>. Avalie o risco da conversa antes de transferir: urgência, canal, forma de pagamento e outros sinais típicos do golpe do falso advogado.</p>
+      <p class="pillar-mission">Nosso objetivo é simples e sério: dar informação clara para que menos pessoas caiam, e assim ajudar a <strong>frear o crescimento desses golpes</strong>.</p>
+      <div class="pillar-cta-row">
+        <button type="button" class="btn btn-primary btn-lg" data-start-quiz>Avaliar risco agora</button>
+        <a class="btn btn-ghost" href="{{ '/blog/' | relative_url }}">Ver o blog</a>
+      </div>
+    </section>
+
+    <div
+      class="risco-app"
+      data-risco-app
+      data-config-url="{{ '/assets/data/teste-risco.json' | relative_url }}"
+      data-chat-url="{{ site.links.chat_juridico }}"
+      data-analytics-url="{{ site.links.analytics_endpoint }}"
+      data-mensagem-url="{{ '/mensagem/' | relative_url }}"
+    >
+      <section class="risco-screen" data-screen="intro">
+        <div class="risco-intro-card">
+          <h2>Como funciona</h2>
+          <ol class="risco-steps">
+            <li>Responda 10 perguntas simples sobre a mensagem que você recebeu.</li>
+            <li>Receba um nível de risco: baixo, atenção ou alto.</li>
+            <li>Siga o checklist de segurança antes de qualquer pagamento.</li>
+          </ol>
+          <p class="risco-note">A avaliação <strong>não diz</strong> se a mensagem é golpe ou legítima. Ela analisa o comportamento da abordagem e recomenda o nível de atenção, para você decidir com mais segurança.</p>
+          <button type="button" class="btn btn-primary" data-start-quiz>Começar avaliação</button>
+        </div>
+      </section>
+
+      <section class="risco-screen" data-screen="quiz" hidden>
+        <div class="risco-quiz-card">
+          <div class="risco-progress" aria-hidden="true">
+            <div class="risco-progress-bar"><span data-progress-fill></span></div>
+          </div>
+          <p class="risco-progress-text" data-progress-text>Pergunta 1 de 10</p>
+          <h2 class="risco-question" data-question-text></h2>
+          <div class="risco-answers" data-answers role="group" aria-label="Opções de resposta"></div>
+          <div class="risco-quiz-nav">
+            <button type="button" class="btn btn-text" data-prev>Voltar</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="risco-screen" data-screen="result" hidden>
+        <div data-result-mount></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="pillar-bottom">
+    <section class="pillar-blog-teaser">
+      <div class="pillar-blog-head">
+        <h2>Do blog</h2>
+        <a href="{{ '/blog/' | relative_url }}">Ver todos os posts</a>
+      </div>
+      <ul class="teaser-list">
+        {% assign featured_posts = site.posts | where: "featured", true %}
+        {% assign regular_posts = site.posts | where_exp: "post", "post.featured != true" %}
+        {% assign teaser_posts = featured_posts | concat: regular_posts %}
+        {% for post in teaser_posts limit: 3 %}
+        <li>
+          <a href="{{ post.url | relative_url }}">
+            <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%d/%m/%Y" }}</time>
+            <strong>{% if post.featured %}Destaque: {% endif %}{{ post.title }}</strong>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <aside class="pillar-more-tools">
+      <h2>Mais recursos</h2>
+      <p>Além da avaliação, use as <a href="{{ '/ferramentas/' | relative_url }}">ferramentas de prevenção</a> para reconhecer abordagens e confirmar cobranças com calma. Escritórios também podem reforçar a comunicação com clientes pelo <a href="{{ site.links.chat_juridico }}" target="_blank" rel="noopener">Chat Jurídico</a>.</p>
+      <a class="btn btn-secondary" href="{{ '/ferramentas/' | relative_url }}">Abrir ferramentas</a>
+    </aside>
+  </div>
+</div>

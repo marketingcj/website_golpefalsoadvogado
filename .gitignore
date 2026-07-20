@@ -1,0 +1,21 @@
+# Jekyll
+_site/
+.jekyll-cache/
+.jekyll-metadata
+_preview/
+
+# Bundler
+vendor/bundle/
+.bundle/
+*.gem
+
+# Ruby
+*.rbc
+*.so
+*.swp
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+*.sublime-*

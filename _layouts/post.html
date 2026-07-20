@@ -1,0 +1,75 @@
+---
+layout: default
+---
+
+<article class="layout-post" itemscope itemtype="https://schema.org/Article">
+  <header class="article-header">
+    <h1 class="article-title" itemprop="headline">{{ page.title }}</h1>
+    <p class="article-meta">
+      <time datetime="{{ page.date | date: '%Y-%m-%d' }}" itemprop="datePublished">{{ page.date | date: "%d/%m/%Y" }}</time>
+      {% if page.last_modified_at %}
+      <meta itemprop="dateModified" content="{{ page.last_modified_at | date: '%Y-%m-%d' }}">
+      {% endif %}
+      {% if page.author %}
+      <span aria-hidden="true">·</span>
+      <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">{{ page.author }}</span></span>
+      {% endif %}
+    </p>
+    {% if page.categories.size > 0 or page.tags.size > 0 %}
+    <div class="article-taxonomies">
+      {% if page.categories.size > 0 %}
+      <div class="article-tax-group">
+        <span class="article-tax-label">Tema:</span>
+        {% for category in page.categories %}
+        <a class="tag-chip" href="{{ '/blog/' | relative_url }}?tema={{ category | downcase | url_encode }}">{{ category }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% if page.tags.size > 0 %}
+      <div class="article-tax-group">
+        <span class="article-tax-label">Tags:</span>
+        {% for tag in page.tags %}
+        <a class="tag-chip tag-chip--sm" href="{{ '/blog/' | relative_url }}?tag={{ tag | downcase | url_encode }}">#{{ tag }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
+  </header>
+  <div class="article-content" itemprop="articleBody">
+    {{ content }}
+  </div>
+  <p class="article-back">
+    <a href="{{ '/' | relative_url }}">Avaliar risco da mensagem</a>
+    ·
+    <a href="{{ '/blog/' | relative_url }}">Ver o blog</a>
+  </p>
+</article>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.description | default: page.excerpt | strip_html | truncate: 160 | jsonify }},
+  "datePublished": "{{ page.date | date_to_xmlschema }}",
+  {% if page.last_modified_at %}"dateModified": "{{ page.last_modified_at | date_to_xmlschema }}",{% else %}"dateModified": "{{ page.date | date_to_xmlschema }}",{% endif %}
+  "author": {
+    "@type": "Person",
+    "name": {{ page.author | default: site.author.name | jsonify }}
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": {{ site.title | jsonify }},
+    "url": {{ site.url | jsonify }}
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "{{ page.canonical_url | default: page.url | absolute_url }}"
+  },
+  "url": "{{ page.canonical_url | default: page.url | absolute_url }}",
+  "inLanguage": "pt-BR"{% if page.image %},
+  "image": "{{ page.image | absolute_url }}"{% endif %}{% if page.tags.size > 0 %},
+  "keywords": [{% for tag in page.tags %}{{ tag | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}]{% endif %}
+}
+</script>
